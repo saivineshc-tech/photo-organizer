@@ -10,6 +10,7 @@ import glob, hashlib, importlib.util, io, json, mimetypes, os, random, re, shuti
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, os.path.dirname(__file__))
+import chatgpt
 import dump, favorites, history, share
 from common import CATEGORIES, DATA, IMG, JEV_OUT, LABELS, ROOT, VID, WORK, load, save
 
@@ -23,7 +24,7 @@ CAN_PICK = sys.platform == "darwin" or (importlib.util.find_spec("tkinter") is n
                                         and (sys.platform.startswith("win") or bool(os.environ.get("DISPLAY"))))
 PEOPLE_TOOL = all(importlib.util.find_spec(m) for m in ("cv2", "numpy", "scipy"))
 job = {"step": None, "running": False, "log": [], "code": None, "phase": None, "phases": [], "done": 0, "total": 0,
-       "started": None, "phase_started": None, "timings": {}}
+       "started": None, "phase_started": None, "timings": {}, "engine": "claude"}
 
 
 def has_jev_key():
@@ -49,11 +50,11 @@ def state():
             "apply": bool(src.get("sorted")) and os.path.exists(os.path.join(DATA, "labels.json")),
         },
         "jev_key": has_jev_key(),
-        "claude_cli": bool(shutil.which("claude")),
+        "claude_cli": bool(shutil.which("claude")), "chatgpt_cli": bool(chatgpt.find()),
         "overrides": len(load(OVERRIDES, {})),
         "dump": dump.entries(), "dump_many": True, "history": True, "share": share.AVAILABLE,
         "favorites": [r["original"] for r in favorites.rows()],
-        "job": {k: job[k] for k in ("step", "running", "code", "phase", "phases", "done", "total", "started", "phase_started", "timings")}
+        "job": {k: job[k] for k in ("step", "running", "code", "phase", "phases", "done", "total", "started", "phase_started", "timings", "engine")}
                | {"log": job["log"][-40:], "now": time.time()},
         "platform": sys.platform, "can_pick": CAN_PICK, "people_tool": PEOPLE_TOOL,
     }
@@ -92,6 +93,8 @@ def stream(cmd):
         m = re.match(r"PROGRESS (\d+) (\d+)", line)
         if m:
             job["done"], job["total"] = int(m.group(1)), int(m.group(2))
+        elif line == "ENGINE chatgpt":
+            job["engine"] = "chatgpt"
         else:
             job["log"].append(line)
     return p.wait()
@@ -102,7 +105,7 @@ def start_job(step, phases, body):
         raise RuntimeError("Something is already running. Wait for it to finish.")
     now = time.time()
     job.update(step=step, running=True, log=[f"$ {step}"], code=None, phase=None, phases=phases, done=0, total=0,
-               started=now, phase_started=now, timings={})
+               started=now, phase_started=now, timings={}, engine="claude")
     threading.Thread(target=body, daemon=True).start()
 
 
@@ -124,6 +127,9 @@ def sort_all(args):
         raise ValueError("Claude Code is not installed, so it can't label the photos. Install it, or use Jev under Advanced.")
     if labeler == "jev" and not has_jev_key():
         raise ValueError("Add JEV_KEY=your-key to a .env file in this folder to use Jev.")
+    backup = labeler == "claude" and args.get("chatgpt") is True
+    if backup and chatgpt.problem():
+        raise ValueError(chatgpt.problem() + " Or untick ChatGPT under Advanced.")
     src = load(os.path.join(DATA, "source.json"), {})
     have = os.path.exists(os.path.join(DATA, "inventory.json"))
     need_scan = not have or src.get("source") != os.path.expanduser(source) or int(src.get("limit") or 0) != limit
@@ -152,7 +158,7 @@ def sort_all(args):
         os.makedirs(LABELS, exist_ok=True)
         save(marker, categories_fingerprint())
         script = "label_jev.py" if labeler == "jev" else "label_claude.py"
-        if run_phase("label", [os.path.join(SCRIPTS, script)]):
+        if run_phase("label", [os.path.join(SCRIPTS, script)] + (["--then-chatgpt"] if backup else [])):
             total = len(load(os.path.join(DATA, "inventory.json"), []))
             if not total or len(live_labels()) < 0.95 * total:
                 return fail(1)
