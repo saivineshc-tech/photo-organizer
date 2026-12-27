@@ -64,7 +64,8 @@ $("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "
 let S = {};                                 // server state
 let mode = "loading";                       // setup | running | done
 let cats = [], catBy = {}, items = [], byId = {}, dupeIds = new Set(), labels = {};
-const pick = { source: null, dest: null, peek: null, advanced: false, labeler: "claude", sample: true, typing: null };
+const pick = { source: null, dest: null, peek: null, advanced: false, labeler: "claude", sample: true, typing: null, chatgpt: false };
+try { pick.chatgpt = localStorage.getItem("chatgpt") === "1"; } catch (e) {}
 let tiles = [], run = "idle", order = [], released = 0, landed = 0, t0 = 0;
 const queue = [], flown = new Set();
 const stats = { photos: 0, videos: 0, dupes: 0, saved: 0 };
@@ -366,6 +367,7 @@ function phaseEstimates(files, bytes, scan = true) {
   };
 }
 const NAMES = { scan: "Looking at every file", dupes: "Finding duplicates", label: "Claude is sorting your photos", apply: "Building your folders" };
+const phaseName = j => j.phase === "label" && j.engine === "chatgpt" ? "ChatGPT is sorting the rest" : NAMES[j.phase];
 function overallProgress() {
   const j = S.job || {}; if (!j.phases || !j.phases.length) return 0;
   const est = runEstimates(), total = j.phases.reduce((s, p) => s + est[p], 0) || 1;
@@ -493,6 +495,11 @@ function advancedBox(files) {
     el("p", { class: "meta" }, "The last folder of each kind catches everything that fits nowhere else."),
     el("h4", {}, "Who looks at the photos"),
     lab("claude", "Claude", "Uses your Claude plan. No key needed."),
+    pick.labeler !== "claude" ? null : S.chatgpt_cli
+      ? el("label", { class: "check-row then" }, el("input", { type: "checkbox", checked: pick.chatgpt, onchange: e => { pick.chatgpt = e.target.checked; try { localStorage.setItem("chatgpt", pick.chatgpt ? "1" : "0"); } catch (err) {} } }),
+        el("span", {}, "If Claude's limit runs out, let ChatGPT finish",
+          el("small", {}, "Uses your ChatGPT plan, then any ChatGPT credits you have. Small previews of the remaining photos go to OpenAI.")))
+      : el("p", { class: "meta" }, "To let ChatGPT finish when Claude's limit runs out, install the ChatGPT app or Codex and sign in."),
     lab("jev", "Jev by TypeSafe ", S.jev_key ? `Fast image model, billed per file: about ${fmt(files * TOKENS_PER_FILE)} tokens.` : "Needs JEV_KEY=your-key in a .env file in this folder.",
       el("span", { class: "paid" }, "PAID")),
     el("label", { class: "check-row" }, el("input", { type: "checkbox", checked: pick.sample, onchange: e => { pick.sample = e.target.checked; renderPanel(); } }), "Try 100 random files first"));
@@ -550,7 +557,7 @@ async function startSorting() {
   }
   if (pick.labeler === "claude" && S.claude_cli === false) return toast("Claude Code isn't installed on this computer. Install it, or pick Jev under Advanced.");
   try {
-    S = await api("/api/sort", { source: pick.source, dest: pick.dest, labeler: pick.labeler, limit: pick.sample ? 100 : 0 });
+    S = await api("/api/sort", { source: pick.source, dest: pick.dest, labeler: pick.labeler, chatgpt: pick.chatgpt && !!S.chatgpt_cli, limit: pick.sample ? 100 : 0 });
   } catch (e) { return; }
   runInfo = { files: pick.sample ? Math.min(100, files) : files, bytes: pick.peek ? pick.peek.bytes * (pick.sample ? Math.min(1, 100 / Math.max(1, files)) : 1) : 0 };
   beginRunning();
@@ -574,7 +581,7 @@ async function pollRun() {
   S = s;
   const j = S.job;
   if (!runInfo.files) runInfo = { files: S.files || 0, bytes: S.bytes || 0 };
-  setPill("busy", NAMES[j.phase] || "Working");
+  setPill("busy", phaseName(j) || "Working");
   // after the scan, swap the preview sphere for the real library
   if (!libraryLoaded && j.phase && j.phase !== "scan") {
     libraryLoaded = true;
@@ -617,7 +624,7 @@ function runCard() {
   });
   const pct = j.total ? Math.round(j.done / j.total * 100) : 0;
   return el("div", { class: "run" },
-    el("div", { class: "run-h" }, el("b", {}, failed ? "Something went wrong" : NAMES[j.phase] || "Getting ready"),
+    el("div", { class: "run-h" }, el("b", {}, failed ? "Something went wrong" : phaseName(j) || "Getting ready"),
       el("span", { class: "num", id: "timer" }, "")),
     el("div", { class: "pbar" }, el("i", { style: `width:${failed ? 100 : pct}%` })),
     el("ol", { class: "phases" }, steps),
