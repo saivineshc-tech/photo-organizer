@@ -105,6 +105,11 @@ From `ship-security-check` (00 scanners, 04 authentication and sessions). Suppor
 
 Newest first. Never delete old entries.
 
+### 2026-12-27 (update) - Ready to ship
+- Changed: Windows setup adds a Desktop icon with the app's logo
+- Ran: fresh install with the icon opened from the Desktop, Gitleaks
+- Open: same as below
+
 ### 2026-12-27 - Ready to ship
 - Changed: refused requests for other host names; blocked unsafe folder names; setup no longer counts as done when it stopped halfway; a clear message when the app is closed
 - Ran: 51 checks for delete, history and favorites, all passing; fresh install; real sort; Find people; Share; Gitleaks; OSV-Scanner

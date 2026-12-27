@@ -37,6 +37,8 @@ Set up and open https://github.com/saivineshc-tech/photo-organizer
 
 The first start sets everything up and takes a few minutes. The page then opens at http://127.0.0.1:8765. Keep the window open while you use it, and close it to stop.
 
+On Windows, setup also puts a **Photo Organizer** icon on your Desktop. Use it to open the app next time. If you move the folder, open **Photo Organizer.cmd** from its new place.
+
 ## Use it
 
 1. Click **Choose folder** and pick your photos. A Google Takeout or Apple Photos export works, or any folder.
@@ -83,7 +85,7 @@ Want to try it without your own photos? On a Mac or Linux, run `bash start.sh --
 | Videos have grey previews | Install ffmpeg, then sort again. |
 | Setup did not finish | Check your internet connection, delete the `.venv` folder and start again. |
 
-To remove it, delete its folder. Your photos and sorted folders are stored elsewhere and stay.
+To remove it, delete its folder and the Desktop icon. Your photos and sorted folders are stored elsewhere and stay.
 
 ## Credits and license
 

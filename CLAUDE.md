@@ -19,7 +19,7 @@ They pasted something like "set up https://github.com/saivineshc-tech/photo-orga
 4. **Tell them, in about three lines:**
    - The dashboard is open in their browser.
    - Click **Choose folder** and pick their photos (a Google Takeout or Apple Photos export, or any folder), then pick where the sorted copies go, then **Start sorting**.
-   - It runs by itself and shows progress. Folders can be changed under **Advanced**. To open it again later: double-click `Photo Organizer.cmd` (Windows) or run `bash start.sh` (Mac or Linux) in `~/photo-organizer`, or ask you to "open my Photo Organizer".
+   - It runs by itself and shows progress. Folders can be changed under **Advanced**. To open it again later: double-click the **Photo Organizer** icon on the Desktop (Windows) or run `bash start.sh` (Mac or Linux) in `~/photo-organizer`, or ask you to "open my Photo Organizer".
 5. Stay available. If they ask questions, answer from what you see in `dashboard/data/` and the server's `/api/state`.
 
 If they don't have an export yet, explain:
