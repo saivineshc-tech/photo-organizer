@@ -64,6 +64,7 @@ Want to try it without your own photos? On a Mac or Linux, run `bash start.sh --
 ## Privacy
 
 - **Sorting sends small previews to Claude.** Claude has to see a photo to sort it, so contact sheets of small previews are read through your own Claude account. Full-size originals are not sent.
+- **ChatGPT is optional and off at first.** Tick **If Claude's limit runs out, let ChatGPT finish** under Advanced, and small previews of the remaining photos go to OpenAI through your own ChatGPT account. On a work account, they go through that account.
 - **Finding people runs on your computer.** Nothing is uploaded, nobody is named, and the face measurements are not saved. A small picture of each person's face is kept in `dashboard/data/` for the page. Some places have laws about grouping other people by their faces, so check yours.
 - **The page is only for this computer.** It listens on `127.0.0.1`, and previews and history stay in the program's own folder.
 - **Jev is optional and paid.** If you choose it under Advanced, a small preview of each file goes to [TypeSafe](https://typesafe.ai) instead. It shows an estimate and asks first. To use it, copy `.env.example` to `.env` and add your key.
@@ -72,7 +73,8 @@ Want to try it without your own photos? On a Mac or Linux, run `bash start.sh --
 
 - Claude and the face matching make mistakes. Check the results before you delete anything.
 - One person can end up with two folders, for example with and without glasses. Statues, posters and passers-by can count as people.
-- Sorting uses your Claude plan's limits. Large libraries use more.
+- Sorting uses your Claude plan's limits. Large libraries use more. If the limit runs out, finished photos are kept and you can continue later, or let ChatGPT finish. That needs the ChatGPT desktop app or [Codex](https://developers.openai.com/codex), signed in with ChatGPT. It uses your ChatGPT plan, then any ChatGPT credits you have.
+- Switching to ChatGPT was tested on drawings with a simulated Claude limit, not on real photos.
 - Tested on Windows 11. The app also starts on Ubuntu, but its setup script has not been tested to the end there, and nothing has been tested on a Mac yet. Please open an issue if something doesn't work.
 
 ## If something goes wrong

@@ -33,7 +33,7 @@ Never read `Photos Library.photoslibrary` directly.
 
 1. Scan: inventory, sha256, 256px previews plus 72px copies for the animation (skipped if the same folder was already scanned).
 2. Duplicates: identical files and look-alikes (bursts, re-saved screenshots).
-3. Labels: `scripts/label_claude.py` runs `claude -p` in the background, 4 at a time, about 90 files per call, using the person's own Claude plan. Under **Advanced** they can pick Jev instead.
+3. Labels: `scripts/label_claude.py` runs `claude -p` in the background, 4 at a time, about 90 files per call, using the person's own Claude plan. Under **Advanced** they can pick Jev instead, or let ChatGPT finish when Claude's limit runs out (`scripts/chatgpt.py`, off by default; previews then go to OpenAI, so don't turn it on for them).
 4. Build folders: copies into `<their folder> (sorted)` or wherever they chose.
 
 Photos fly into their folders as labels come in. After sorting: **Sort with Claude** replays the animation (good for screen recording, `?d=20` makes it slower), **New sort** picks new folders, clicking a folder browses it, and a photo can be moved to another folder from the full-size view.
@@ -48,6 +48,7 @@ Photos fly into their folders as labels come in. After sorting: **Sort with Clau
 | Duplicates | `PY scripts/dupes.py` (check `work/duplicates.jpg`) |
 | Sample sheets | `PY scripts/sheets.py --sample` (look at `work/sample/` to suggest folders) |
 | Labels (Claude) | `PY scripts/label_claude.py` |
+| Labels, ChatGPT finishes if Claude's limit runs out | `PY scripts/label_claude.py --then-chatgpt` (ask first) |
 | Labels (Jev, paid) | `PY scripts/label_jev.py --estimate`, then without `--estimate` |
 | Build folders | `PY scripts/apply.py "<output folder>"` |
 | Find people | `PY scripts/people.py`, then `PY scripts/people.py --me "Person 001"` |
@@ -69,5 +70,6 @@ The open dashboard refreshes itself when these run.
 - Port 8765 busy: `PORT=8766 bash start.sh`.
 - "claude command not found" during sorting: Claude Code isn't on PATH for the server. Restart it from a terminal where `claude` works, or pick Jev under Advanced.
 - A batch failed: press Start sorting again. Finished batches are kept.
+- ChatGPT not found or not signed in: it needs the ChatGPT desktop app or `codex`, with `codex login status` saying "Logged in using ChatGPT". API keys are not used.
 - HEIC photos fail to open: `PY -m pip install -U pillow-heif`.
 - Jev 401: the key in `.env` is wrong. Jev 400 "Invalid image dimensions": leave `JEV_MODEL` unset.

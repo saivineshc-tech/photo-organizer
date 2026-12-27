@@ -105,6 +105,11 @@ From `ship-security-check` (00 scanners, 04 authentication and sessions). Suppor
 
 Newest first. Never delete old entries.
 
+### 2026-12-27 (ChatGPT backup) - Ready to ship
+- Changed: optional ChatGPT backup when Claude's limit runs out. Off by default, no API keys, no commands, no web search or connected apps
+- Ran: 180 drawings with each model (180 right both), a full sort on the page, simulated limits (switch, option off, short error, both used up), Gitleaks
+- Not verified: a real Claude limit, ChatGPT's accuracy on real photos
+
 ### 2026-12-27 (update) - Ready to ship
 - Changed: Windows setup adds a Desktop icon with the app's logo
 - Ran: fresh install with the icon opened from the Desktop, Gitleaks
