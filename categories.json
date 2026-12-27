@@ -1,0 +1,20 @@
+[
+ {"key": "personal",      "kind": "photo", "label": "Personal",               "emoji": "🙂", "rule": "camera photos from the person's own everyday life: selfies of one person, their home, food, pets, hobbies, things they own"},
+ {"key": "family",        "kind": "photo", "label": "Family and Friends",     "emoji": "👨‍👩‍👧", "rule": "camera photos where other people are the subject: groups, couples, children, relatives, friends, parties, weddings"},
+ {"key": "travel",        "kind": "photo", "label": "Travel",                 "emoji": "🏔️", "rule": "camera photos of places: landscapes, beaches, mountains, monuments, city sights, hotels, flights"},
+ {"key": "work",          "kind": "photo", "label": "Work and Business",      "emoji": "💼", "rule": "offices, meetings, whiteboards, presentation slides, charts, conferences, team events, product shots for work"},
+ {"key": "docs",          "kind": "photo", "label": "Documents and Receipts", "emoji": "🧾", "rule": "paper or digital records: bills, receipts, invoices, forms, certificates, IDs, and screenshots of payments, tickets, bookings or orders"},
+ {"key": "screenshots",   "kind": "photo", "label": "Screenshots",            "emoji": "📱", "rule": "screenshots of chats, apps, settings, maps, websites or emails that are not a record, a meme or an Instagram post"},
+ {"key": "instagram",     "kind": "photo", "label": "Instagram Content",      "emoji": "📸", "rule": "designed or finished social posts: carousel slides, quote cards, story graphics, reel covers, and screenshots of Instagram posts, profiles or insights that are not jokes"},
+ {"key": "memes",         "kind": "photo", "label": "Memes",                  "emoji": "😂", "rule": "jokes and humour: captioned funny pictures, reaction images, funny posts from any site"},
+ {"key": "uncategorized", "kind": "photo", "label": "Uncategorized",          "emoji": "📦", "rule": "only when no other photo folder clearly fits, or the picture is blank, blurred or unreadable"},
+ {"key": "vpersonal",     "kind": "video", "label": "Personal",               "emoji": "🙂", "rule": "casual everyday clips of the person's own life, home, food or pets"},
+ {"key": "vfamily",       "kind": "video", "label": "Family and Friends",     "emoji": "👨‍👩‍👧", "rule": "clips where other people are the subject: family, friends, children, parties"},
+ {"key": "vtravel",       "kind": "video", "label": "Travel",                 "emoji": "🚗", "rule": "trip clips with people in them; scenery with no people goes to broll"},
+ {"key": "vwork",         "kind": "video", "label": "Work and Business",      "emoji": "💼", "rule": "meetings, talks, presentations, office and business event clips"},
+ {"key": "vscreen",       "kind": "video", "label": "Screenshots",            "emoji": "🖥️", "rule": "recordings of a phone or computer screen"},
+ {"key": "vinstagram",    "kind": "video", "label": "Instagram Content",      "emoji": "📸", "rule": "reels and stories: a person talking to the camera, or an edited clip with captions or text on it"},
+ {"key": "broll",         "kind": "video", "label": "B-Roll Footage",         "emoji": "🎬", "rule": "any clip without a main person, talking or text on it: landscapes, scenery, streets, objects, hands, textures, usable as filler footage"},
+ {"key": "vmemes",        "kind": "video", "label": "Memes",                  "emoji": "😂", "rule": "funny or joke videos saved from the internet"},
+ {"key": "vuncategorized","kind": "video", "label": "Uncategorized",          "emoji": "📦", "rule": "only when no other video folder clearly fits, or the preview is blank or unreadable"}
+]
